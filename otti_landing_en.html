@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otti — Your business has someone on duty 24/7 · Managed AI Assistant</title>
+<meta name="description" content="Otti is a managed AI assistant for businesses. One subscription, 50+ messaging channels, pre-loaded industry Skills. No installation, 5-minute onboarding, English & Mandarin support.">
+<meta name="keywords" content="Otti,AI Assistant,SaaS,Telegram bot,WhatsApp,Line OA,OpenClaw managed,SMB AI,customer service automation">
+<meta property="og:title" content="Otti — Your business has someone on duty 24/7">
+<meta property="og:description" content="Managed AI assistant integrating 50+ messaging channels, pre-loaded industry Skills. Built for SMBs.">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="zh-TW" href="/">
+<link rel="alternate" hreflang="en" href="/otti_landing_en.html">
+<link rel="alternate" hreflang="x-default" href="/otti_landing_en.html">
+<style>
+:root{
+  --primary:#4F46E5;
+  --primary-dark:#3730A3;
+  --primary-light:#818CF8;
+  --accent:#FB923C;
+  --accent-dark:#EA580C;
+  --teal:#14B8A6;
+  --dark:#0F172A;
+  --gray-900:#1E293B;
+  --gray-700:#475569;
+  --gray-500:#94A3B8;
+  --gray-300:#CBD5E1;
+  --gray-100:#F1F5F9;
+  --gray-50:#F8FAFC;
+  --white:#ffffff;
+  --bg-warm:#FFF8F2;
+  --bg-cool:#EEF2FF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","Helvetica Neue",Arial,"PingFang TC","Microsoft JhengHei",sans-serif;
+  color:var(--gray-900);
+  background:var(--white);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--primary);text-decoration:none}
+img{max-width:100%}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--gray-100);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:1120px;margin:0 auto}
+.logo{font-size:24px;font-weight:800;color:var(--gray-900);display:flex;align-items:center;gap:10px;letter-spacing:-.5px}
+.logo-icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px}
+.logo-icon svg{width:100%;height:100%;display:block}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--gray-700);font-weight:500;font-size:15px}
+.nav-links a:hover{color:var(--primary)}
+.lang-switch{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;
+  border-radius:8px;border:1px solid var(--gray-300);
+  font-size:13px;font-weight:600;color:var(--gray-700)!important;
+}
+.lang-switch:hover{border-color:var(--primary);color:var(--primary)!important;background:var(--bg-cool)}
+.lang-switch .lang-active{color:var(--primary)}
+.lang-switch .lang-sep{color:var(--gray-300);font-weight:300}
+.btn{
+  display:inline-block;padding:12px 24px;border-radius:10px;
+  font-weight:600;font-size:15px;cursor:pointer;border:none;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,70,229,.35)}
+.btn-outline{background:transparent;color:var(--gray-900);border:1.5px solid var(--gray-300)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn-lg{padding:16px 32px;font-size:17px}
+
+.hero{
+  padding:96px 0 80px;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%,rgba(129,140,248,.18) 0%,transparent 60%),
+    linear-gradient(180deg,var(--bg-cool) 0%,#fff 100%);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;top:80px;left:8%;width:90px;height:90px;
+  background:radial-gradient(circle,rgba(99,102,241,.18) 0%,transparent 70%);
+  border-radius:50%;
+}
+.hero::after{
+  content:"✨";position:absolute;bottom:80px;right:8%;font-size:50px;opacity:.4;
+}
+.badge{
+  display:inline-block;padding:8px 18px;border-radius:999px;
+  background:rgba(79,70,229,.1);color:var(--primary);
+  font-weight:600;font-size:14px;margin-bottom:24px;
+  border:1px solid rgba(79,70,229,.2);
+}
+.hero h1{
+  font-size:60px;font-weight:800;line-height:1.1;
+  letter-spacing:-1.5px;margin-bottom:24px;color:var(--gray-900);
+}
+.hero h1 .highlight{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{
+  font-size:20px;color:var(--gray-700);max-width:680px;
+  margin:0 auto 40px;line-height:1.6;
+}
+.hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-trust{
+  margin-top:48px;color:var(--gray-500);font-size:14px;
+  display:flex;justify-content:center;gap:32px;flex-wrap:wrap;
+}
+.hero-trust span::before{content:"✓ ";color:var(--accent);font-weight:700}
+
+.mascot-section{
+  padding:80px 0;background:linear-gradient(180deg,#fff 0%,var(--bg-warm) 100%);
+}
+.mascot-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:center}
+.mascot-visual{
+  background:linear-gradient(135deg,var(--primary),var(--primary-light));
+  border-radius:32px;padding:80px 40px;text-align:center;color:#fff;
+  position:relative;overflow:hidden;aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+.mascot-visual::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.2) 0%,transparent 50%);
+}
+.mascot-name{font-size:48px;font-weight:800;margin-top:16px;letter-spacing:-1px;position:relative;z-index:1}
+.mascot-tagline{font-size:18px;opacity:.9;margin-top:8px;position:relative;z-index:1}
+.mascot-text h2{font-size:42px;font-weight:800;margin-bottom:24px;letter-spacing:-.5px;line-height:1.2}
+.mascot-text p{font-size:17px;color:var(--gray-700);margin-bottom:18px;line-height:1.8}
+.mascot-text strong{color:var(--primary);font-weight:700}
+
+section{padding:80px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.section-head h2{
+  font-size:42px;font-weight:800;letter-spacing:-.5px;
+  margin-bottom:16px;color:var(--gray-900);line-height:1.2;
+}
+.section-head p{font-size:18px;color:var(--gray-500)}
+
+.pain{background:var(--gray-50)}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch}
+.pain-card{background:#fff;padding:36px;border-radius:20px;box-shadow:0 4px 20px rgba(15,23,42,.06)}
+.pain-card.before{border-left:4px solid var(--gray-300)}
+.pain-card.after{border-left:4px solid var(--primary);background:linear-gradient(135deg,#fff 0%,var(--bg-cool) 100%)}
+.pain-card h3{font-size:22px;margin-bottom:24px;font-weight:700}
+.pain-list{list-style:none}
+.pain-list li{
+  padding:16px 0;border-bottom:1px solid var(--gray-100);
+  font-size:16px;color:var(--gray-700);display:flex;gap:14px;align-items:flex-start;line-height:1.6;
+}
+.pain-list li::before{content:"✗";color:#999;font-size:18px;font-weight:700;flex-shrink:0;margin-top:2px}
+.pain-list li:last-child{border:none}
+.solve-list{list-style:none}
+.solve-list li{
+  padding:16px 0;border-bottom:1px solid rgba(79,70,229,.1);
+  font-size:16px;color:var(--gray-900);font-weight:500;
+  display:flex;gap:14px;align-items:flex-start;line-height:1.6;
+}
+.solve-list li::before{content:"✓";color:var(--primary);font-size:18px;font-weight:700;flex-shrink:0;margin-top:2px}
+.solve-list li:last-child{border:none}
+
+.features-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.feature{
+  padding:36px 28px;border-radius:20px;background:#fff;
+  border:1px solid var(--gray-100);transition:all .2s;
+}
+.feature:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:0 12px 32px rgba(79,70,229,.1)}
+.feature-icon{
+  width:56px;height:56px;border-radius:14px;
+  background:linear-gradient(135deg,var(--primary),var(--primary-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;margin-bottom:20px;
+}
+.feature.alt .feature-icon{
+  background:linear-gradient(135deg,var(--accent),#FBBF24);
+}
+.feature.alt2 .feature-icon{
+  background:linear-gradient(135deg,var(--teal),#22D3EE);
+}
+.feature h3{font-size:20px;font-weight:700;margin-bottom:12px}
+.feature p{color:var(--gray-700);font-size:15px;line-height:1.7}
+
+.pricing{background:var(--bg-cool)}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
+.plan{
+  background:#fff;padding:36px 28px;border-radius:20px;
+  border:2px solid var(--gray-100);display:flex;flex-direction:column;
+  transition:all .2s;position:relative;
+}
+.plan:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(15,23,42,.08)}
+.plan.featured{border-color:var(--primary);transform:scale(1.05);box-shadow:0 16px 48px rgba(79,70,229,.2)}
+.plan.featured:hover{transform:scale(1.05) translateY(-4px)}
+.plan-name{font-size:14px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.plan-price{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
+.plan-price .num{font-size:42px;font-weight:800;color:var(--gray-900);letter-spacing:-1px}
+.plan-price .unit{font-size:15px;color:var(--gray-500)}
+.plan-desc{color:var(--gray-500);font-size:14px;margin-bottom:24px;min-height:40px}
+.plan ul{list-style:none;flex:1;margin-bottom:24px}
+.plan li{padding:8px 0;font-size:14px;color:var(--gray-700);display:flex;gap:8px;line-height:1.5}
+.plan li::before{content:"✓";color:var(--primary);font-weight:700;flex-shrink:0}
+.plan .btn{width:100%;text-align:center}
+.featured-tag{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;padding:5px 18px;
+  border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.5px;
+  box-shadow:0 4px 12px rgba(79,70,229,.4);
+}
+
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.case{
+  background:#fff;padding:32px;border-radius:20px;
+  border:1px solid var(--gray-100);transition:all .2s;
+}
+.case:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:0 12px 32px rgba(15,23,42,.06)}
+.case-tag{
+  display:inline-block;font-size:12px;font-weight:700;
+  background:rgba(79,70,229,.1);color:var(--primary);
+  padding:5px 12px;border-radius:8px;margin-bottom:16px;letter-spacing:.5px;
+}
+.case h3{font-size:20px;margin-bottom:12px;font-weight:700}
+.case p{color:var(--gray-700);font-size:15px;margin-bottom:16px;line-height:1.7}
+.case-quote{
+  border-left:3px solid var(--accent);padding-left:16px;
+  font-style:italic;color:var(--gray-500);font-size:14px;
+}
+
+.steps{background:var(--gray-50)}
+.step-list{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:step}
+.step{
+  background:#fff;padding:36px 28px;border-radius:20px;position:relative;
+  border:1px solid var(--gray-100);
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-24px;left:28px;
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:800;
+  box-shadow:0 6px 16px rgba(79,70,229,.3);
+}
+.step h3{margin:24px 0 12px;font-size:20px;font-weight:700}
+.step p{color:var(--gray-700);font-size:15px}
+
+.faq-list{max-width:780px;margin:0 auto}
+details{
+  background:#fff;border:1px solid var(--gray-100);
+  border-radius:14px;margin-bottom:12px;overflow:hidden;
+  transition:all .2s;
+}
+details[open]{border-color:var(--primary);box-shadow:0 4px 16px rgba(79,70,229,.08)}
+summary{
+  padding:20px 24px;font-weight:600;cursor:pointer;
+  font-size:17px;color:var(--gray-900);
+  list-style:none;display:flex;justify-content:space-between;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--primary);font-weight:300;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+.faq-content{padding:0 24px 20px;color:var(--gray-700);line-height:1.8}
+
+.final-cta{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 50%,var(--accent) 130%);
+  color:#fff;text-align:center;padding:96px 0;position:relative;overflow:hidden;
+}
+.final-cta::before{
+  content:"";position:absolute;top:30px;left:10%;width:120px;height:120px;
+  background:radial-gradient(circle,rgba(255,255,255,.15) 0%,transparent 70%);
+  border-radius:50%;
+}
+.final-cta::after{
+  content:"✨";position:absolute;bottom:30px;right:12%;font-size:60px;opacity:.3;
+}
+.final-cta h2{font-size:46px;font-weight:800;margin-bottom:16px;letter-spacing:-.5px;line-height:1.2}
+.final-cta p{font-size:19px;opacity:.95;margin-bottom:32px;max-width:580px;margin-left:auto;margin-right:auto}
+.final-cta .btn{background:#fff;color:var(--primary);font-weight:700}
+.final-cta .btn:hover{background:var(--gray-900);color:#fff}
+
+footer{background:var(--dark);color:#94A3B8;padding:64px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand h3{color:#fff;font-size:24px;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-weight:800}
+.footer-brand p{font-size:14px;line-height:1.7;max-width:340px}
+.footer-col h4{color:#fff;font-size:14px;margin-bottom:16px;font-weight:700;letter-spacing:.5px}
+.footer-col ul{list-style:none}
+.footer-col li{padding:6px 0;font-size:14px}
+.footer-col a{color:#94A3B8}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{
+  border-top:1px solid #1E293B;padding-top:24px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  font-size:13px;
+}
+.footer-bottom a{color:#94A3B8}
+
+@media (max-width:900px){
+  .hero h1{font-size:38px}
+  .hero p.lead{font-size:17px}
+  .section-head h2,.mascot-text h2,.final-cta h2{font-size:30px}
+  .pain-grid,.features-grid,.cases-grid,.step-list,.plans,.mascot-grid{grid-template-columns:1fr}
+  .plan.featured{transform:none}
+  .plan.featured:hover{transform:translateY(-4px)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <span class="logo-icon">
+        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="Otti">
+          <defs><linearGradient id="logo-grad-nav" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#4338CA"/></linearGradient></defs>
+          <rect width="40" height="40" rx="11" fill="url(#logo-grad-nav)"/>
+          <circle cx="20" cy="21" r="9.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="29.5" cy="10.5" r="3.2" fill="#FB923C"/>
+        </svg>
+      </span>
+      Otti
+    </div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#cases">Use cases</a>
+      <a href="#faq">FAQ</a>
+      <a href="/" class="lang-switch" title="切換到繁體中文">
+        <span>繁中</span><span class="lang-sep">/</span><span class="lang-active">EN</span>
+      </a>
+      <a href="#cta" class="btn btn-primary">Get started</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="badge">✦ Managed · Live in 5 minutes · Built for SMBs</div>
+    <h1>Hi, I'm Otti.<br>Your business has <span class="highlight">someone on duty 24/7</span>.</h1>
+    <p class="lead">
+      Otti is a managed AI assistant that lives inside your Telegram, Line, WhatsApp, and 50+ other channels.<br>
+      Pre-loaded industry Skills, no installation, English & Mandarin support — just subscribe and you're live.
+    </p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn btn-primary btn-lg">See pricing · from $39</a>
+      <a href="#mascot" class="btn btn-outline btn-lg">Meet Otti</a>
+    </div>
+    <div class="hero-trust">
+      <span>No technical setup</span>
+      <span>14-day money-back</span>
+      <span>Encrypted & isolated</span>
+      <span>Bilingual support</span>
+    </div>
+  </div>
+</section>
+
+<section id="mascot" class="mascot-section">
+  <div class="container">
+    <div class="mascot-grid">
+      <div class="mascot-visual">
+        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="Otti" style="width:160px;height:160px;filter:drop-shadow(0 12px 32px rgba(0,0,0,.2))">
+          <defs><linearGradient id="logo-grad-mascot" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#A5B4FC"/><stop offset="100%" stop-color="#fff"/></linearGradient></defs>
+          <rect width="40" height="40" rx="11" fill="url(#logo-grad-mascot)" opacity=".95"/>
+          <circle cx="20" cy="21" r="9.5" fill="none" stroke="#4F46E5" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="29.5" cy="10.5" r="3.2" fill="#FB923C"/>
+        </svg>
+        <div class="mascot-name">Otti</div>
+      </div>
+      <div class="mascot-text">
+        <h2>The 24/7 digital teammate built for business</h2>
+        <p>Otti is an AI digital assistant designed for owners and small teams. It has one job — <strong>to make sure your business never goes off-duty.</strong></p>
+        <p>Otti is always online. It doesn't complain, can handle multiple conversations at once, replies to customers at midnight, and learns your tone and habits the more you use it.</p>
+        <p>Unlike cold, generic AI tools, <strong>Otti feels like a teammate.</strong> Hand off the repetitive customer questions — you focus on what really needs an owner's judgment.</p>
+        <p style="color:var(--primary);font-weight:600;font-size:18px;margin-top:24px">
+          "Hi, I'm Otti. Let me handle the customer messages for you."
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pain">
+  <div class="container">
+    <div class="section-head">
+      <h2>Sound familiar?</h2>
+      <p>Otti is built to fix exactly these.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card before">
+        <h3>Without Otti</h3>
+        <ul class="pain-list">
+          <li>Customer messages pile up; your day disappears into chat</li>
+          <li>You answer the same 5 questions ten times every day</li>
+          <li>Customers ping you after hours and you lose deals to slow replies</li>
+          <li>Self-hosting OpenClaw is too complex; engineers are expensive</li>
+          <li>You want AI productivity but not at the cost of data privacy</li>
+        </ul>
+      </div>
+      <div class="pain-card after">
+        <h3>With Otti ✨</h3>
+        <ul class="solve-list">
+          <li>Otti replies 24/7 — your work hours come back to you</li>
+          <li>Common questions handled automatically; zero repetitive work</li>
+          <li>Customers get instant replies, even at 2am</li>
+          <li>No installation, no servers — 5-minute onboarding</li>
+          <li>Customer data stays in your authorized channels only</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>Why Otti?</h2>
+      <p>Designed for SMBs who care about efficiency and privacy.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>Live in 5 minutes</h3>
+        <p>No Docker, no servers, no engineers. We host the cloud environment for you. Subscribe, drop your email, and you're live in 5 minutes.</p>
+      </div>
+      <div class="feature alt">
+        <div class="feature-icon">🧩</div>
+        <h3>Pre-loaded industry Skills</h3>
+        <p>Built-in Skills templates for legal, accounting, e-commerce, and more. Day one, you have a working AI assistant.</p>
+      </div>
+      <div class="feature alt2">
+        <div class="feature-icon">📱</div>
+        <h3>50+ messaging channels</h3>
+        <p>Telegram, Line, WhatsApp, Discord, Slack, Microsoft Teams... One Otti replies across every channel your customers use.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🧠</div>
+        <h3>Multi-model freedom</h3>
+        <p>Claude, GPT, Gemini — switch any time, with auto-failover. No vendor lock-in to a single AI provider.</p>
+      </div>
+      <div class="feature alt">
+        <div class="feature-icon">📚</div>
+        <h3>Private knowledge base (RAG)</h3>
+        <p>Upload company docs, product manuals, SOPs. Otti retrieves relevant content automatically — answers grounded in your data.</p>
+      </div>
+      <div class="feature alt2">
+        <div class="feature-icon">🌏</div>
+        <h3>Bilingual support team</h3>
+        <p>English & Mandarin docs and support. Reach a real person via Line or email, not a generic ticket queue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="container">
+    <div class="section-head">
+      <h2>Choose your plan</h2>
+      <p>All plans include a 14-day money-back guarantee. No questions asked.</p>
+    </div>
+    <div class="plans">
+
+      <div class="plan">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price"><span class="unit">$</span><span class="num">39</span><span class="unit">/ mo</span></div>
+        <div class="plan-desc">For freelancers & solo studios</div>
+        <ul>
+          <li>500K tokens / month</li>
+          <li>3 Skills modules</li>
+          <li>100 MB knowledge base</li>
+          <li>1 user</li>
+          <li>Email support</li>
+        </ul>
+        <a href="https://buy.stripe.com/bJe14oclG6d10wIfkzbII09" class="btn btn-outline">Subscribe now</a>
+      </div>
+
+      <div class="plan featured">
+        <span class="featured-tag">⭐ Most popular</span>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price"><span class="unit">$</span><span class="num">99</span><span class="unit">/ mo</span></div>
+        <div class="plan-desc">For SMBs & professional services</div>
+        <ul>
+          <li>3M tokens / month</li>
+          <li>10 Skills modules</li>
+          <li>1 GB knowledge base</li>
+          <li>5 users</li>
+          <li>Email + chat support</li>
+          <li>Industry templates included</li>
+        </ul>
+        <a href="https://buy.stripe.com/5kQ7sMdpK9pd6V64FVbII05" class="btn btn-primary">Subscribe now</a>
+      </div>
+
+      <div class="plan">
+        <div class="plan-name">Business</div>
+        <div class="plan-price"><span class="unit">$</span><span class="num">299</span><span class="unit">/ mo</span></div>
+        <div class="plan-desc">For growing companies & brands</div>
+        <ul>
+          <li>15M tokens / month</li>
+          <li>Unlimited Skills</li>
+          <li>10 GB knowledge base</li>
+          <li>25 users</li>
+          <li>Dedicated success manager</li>
+          <li>Custom onboarding</li>
+        </ul>
+        <a href="https://buy.stripe.com/14A4gA71m8l9gvGgoDbII07" class="btn btn-outline">Subscribe now</a>
+      </div>
+
+      <div class="plan">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price"><span class="num">Custom</span></div>
+        <div class="plan-desc">For chains, groups, & government</div>
+        <ul>
+          <li>Unlimited tokens</li>
+          <li>Unlimited Skills</li>
+          <li>Unlimited storage</li>
+          <li>Unlimited users</li>
+          <li>SLA guarantee</li>
+          <li>Private deployment</li>
+        </ul>
+        <a href="mailto:o930386957@gmail.com?subject=Otti Enterprise plan inquiry" class="btn btn-outline">Contact sales</a>
+      </div>
+
+    </div>
+    <p style="text-align:center;margin-top:40px;color:var(--gray-500);font-size:14px">
+      Save 20% with annual billing · Overage warns before charging · <a href="#faq">See billing details</a>
+    </p>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="container">
+    <div class="section-head">
+      <h2>Otti is already working for them</h2>
+      <p>3 industry templates, ready to deploy</p>
+    </div>
+    <div class="cases-grid">
+
+      <div class="case">
+        <span class="case-tag">⚖ Legal practice</span>
+        <h3>Initial legal inquiries, automated</h3>
+        <p>Clients ask about divorce procedures, accident claims, and labor disputes via Line. Otti handles the standard questions and SOP explanations; lawyers focus on cases that need professional judgment.</p>
+        <div class="case-quote">"I used to spend 2 hours a day on Line replies. Otti handles 80% of the standard questions for me now."</div>
+      </div>
+
+      <div class="case">
+        <span class="case-tag">📊 Accounting firm</span>
+        <h3>Tax questions answered instantly</h3>
+        <p>Clients ask "what do I prepare for May tax season?" or "how do I issue a credit memo?" — Otti automatically references your firm's SOP and the latest tax code.</p>
+        <div class="case-quote">"During tax season our messages 5x. Otti lets us scale without hiring."</div>
+      </div>
+
+      <div class="case">
+        <span class="case-tag">🛒 E-commerce CS</span>
+        <h3>Order tracking & returns, hands-free</h3>
+        <p>Customers ask about orders, return policies, and delivery on Line OA. Otti pulls live data from your backend and answers instantly. CS team handles only the special cases.</p>
+        <div class="case-quote">"Customers ping us at midnight, Otti replies in seconds. Lost-deal rate dropped 30%."</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="container">
+    <div class="section-head">
+      <h2>3 steps to get Otti working</h2>
+      <p>From signup to live, in the time it takes to drink a coffee</p>
+    </div>
+    <div class="step-list">
+      <div class="step">
+        <h3>Choose & subscribe</h3>
+        <p>Pick a plan, complete the secure Stripe checkout, and receive your activation email instantly.</p>
+      </div>
+      <div class="step">
+        <h3>Fill the industry survey</h3>
+        <p>Tell Otti your industry and most-asked customer questions. We apply the matching Skills template.</p>
+      </div>
+      <div class="step">
+        <h3>Connect your channels</h3>
+        <p>Follow the guide to link Telegram, Line, or WhatsApp — Otti starts replying to customers 24/7.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <h2>Frequently asked</h2>
+      <p>Don't see your question? <a href="#cta">Reach out directly.</a></p>
+    </div>
+    <div class="faq-list">
+
+      <details>
+        <summary>How is Otti different from ChatGPT?</summary>
+        <div class="faq-content">ChatGPT is a personal chat tool — you open the website, copy-paste each time. Otti lives directly inside Telegram, Line, WhatsApp, and replies to your customers automatically. It's an "AI assistant built for your business" — reads your private docs, follows your industry SOPs, and works across every channel you use.</div>
+      </details>
+
+      <details>
+        <summary>I'm not technical. Can I use it?</summary>
+        <div class="faq-content">Absolutely — that's the whole point of Otti vs. self-hosted OpenClaw. We handle every technical detail. Just subscribe, fill the survey, follow the guided setup for Telegram or Line, and you're live in 5 minutes.</div>
+      </details>
+
+      <details>
+        <summary>How does this compare cost-wise to self-hosting OpenClaw?</summary>
+        <div class="faq-content">Self-hosting OpenClaw is "free" software, but you still pay: (1) cloud server $10–50/month; (2) engineer setup $170–1,000; (3) ongoing maintenance time. Otti bundles everything from $39/month including human support — usually cheaper overall.</div>
+      </details>
+
+      <details>
+        <summary>What happens when I exceed my token quota?</summary>
+        <div class="faq-content">At 80% usage, Otti emails you. At 100%, we suggest an upgrade. Beyond quota, overages are billed per plan ($0.013–0.020 per 1K tokens). You can also set a hard cap to prevent any extra charges.</div>
+      </details>
+
+      <details>
+        <summary>Which messaging channels are supported?</summary>
+        <div class="faq-content">Mainstream: Telegram, Line, WhatsApp, Discord, Slack, Signal, Microsoft Teams, iMessage, Google Chat. Asia-specific: Feishu, WeChat, QQ, Zalo. Web Widget and Email also supported. 50+ channels, all running simultaneously if you wish.</div>
+      </details>
+
+      <details>
+        <summary>Is my data safe?</summary>
+        <div class="faq-content">Otti uses industry-standard encryption (TLS in transit, AES-256 at rest). Each customer gets an isolated workspace. Your customer data is used only to reply to your customers — never used for model training, never shared. You can download or delete all data with one click.</div>
+      </details>
+
+      <details>
+        <summary>What's your refund policy?</summary>
+        <div class="faq-content">All plans come with a 14-day money-back guarantee, no questions asked. Refunds processed within 1 business day after notice via email or Line.</div>
+      </details>
+
+      <details>
+        <summary>Who builds Otti?</summary>
+        <div class="faq-content">Otti is built by DONG WIN TECH CO., LTD., based on the open-source OpenClaw framework with proprietary industry Skills and SaaS infrastructure. We focus on AI tooling for SMBs in Asia, with bilingual support and on-the-ground service.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section id="cta" class="final-cta">
+  <div class="container">
+    <h2>Put Otti on duty for your business 24/7</h2>
+    <p>14-day money-back · Cancel anytime · From $39/month</p>
+    <a href="#pricing" class="btn btn-lg">Subscribe now</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>
+          <span style="display:inline-flex;width:36px;height:36px">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="Otti" style="width:100%;height:100%">
+              <defs><linearGradient id="logo-grad-footer" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#818CF8"/><stop offset="100%" stop-color="#6366F1"/></linearGradient></defs>
+              <rect width="40" height="40" rx="11" fill="url(#logo-grad-footer)"/>
+              <circle cx="20" cy="21" r="9.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="29.5" cy="10.5" r="3.2" fill="#FB923C"/>
+            </svg>
+          </span>
+          Otti
+        </h3>
+        <p>The 24/7 digital teammate built for business. Managed AI assistant integrating 50+ channels, with pre-loaded industry Skills and bilingual support.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#mascot">About Otti</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#cases">Use cases</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://docs.openclaw.ai">Docs</a></li>
+          <li><a href="mailto:o930386957@gmail.com">Contact</a></li>
+          <li><a href="/">繁體中文</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://dong-win.com">Aeonix Technology</a></li>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms of service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Otti by Aeonix Technology Limited. All rights reserved.</span>
+      <span>Powered by <a href="https://github.com/openclaw/openclaw" style="color:var(--accent)">OpenClaw</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
