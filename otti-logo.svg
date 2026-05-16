@@ -1,0 +1,15 @@
+<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Otti">
+  <title>Otti</title>
+  <defs>
+    <linearGradient id="otti-bg" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4338CA"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square base -->
+  <rect width="40" height="40" rx="11" fill="url(#otti-bg)"/>
+  <!-- The "O" letterform — Otti's monogram -->
+  <circle cx="20" cy="21" r="9.5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Signature accent dot — the dot of "i" in Otti, also represents AI spark -->
+  <circle cx="29.5" cy="10.5" r="3.2" fill="#FB923C"/>
+</svg>

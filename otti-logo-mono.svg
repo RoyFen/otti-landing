@@ -1,0 +1,7 @@
+<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Otti">
+  <title>Otti — monochrome</title>
+  <!-- Single-color version for one-color print, watermarks, deep dark backgrounds -->
+  <rect width="40" height="40" rx="11" fill="currentColor"/>
+  <circle cx="20" cy="21" r="9.5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="29.5" cy="10.5" r="3.2" fill="#ffffff"/>
+</svg>
